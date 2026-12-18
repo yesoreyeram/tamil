@@ -387,6 +387,32 @@ export default function Atlas() {
                     "Approximate periods for selected works. Dates are editorial guides.",
                   )}
                 </p>
+                <div className="context">
+                  <a
+                    href="https://www.tnarch.gov.in/keeladi"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {t(
+                      "கி.மு. 6ஆம் நூற்றாண்டு · கீழடி அகழாய்வு",
+                      "6th century BCE · Keeladi excavations",
+                    )}{" "}
+                    ↗
+                  </a>
+                  <span>
+                    {t(
+                      "தொல்லியல் பின்னணி. நூல்களின் காலத்தைக் குறிப்பதில்லை.",
+                      "Archaeological context only. Individual works require separate dating evidence.",
+                    )}
+                  </span>
+                  <a href={link("library", { genre: "3" })}>
+                    {t(
+                      "பல காலங்களைச் சேர்ந்த சித்தர் இலக்கியம்",
+                      "Across periods · Siddha literature",
+                    )}{" "}
+                    →
+                  </a>
+                </div>
                 <div className="periods">
                   {periods.map(([ta, eng, date], i) => (
                     <button
@@ -607,7 +633,10 @@ export default function Atlas() {
             {books.length.toLocaleString("en-GB")} {t("பதிவுகள்", "entries")} ·{" "}
             <a href={source}>Project Madurai ↗</a>
           </span>
-          <a href="https://github.com/yesoreyeram/tamil">GitHub ↗</a>
+          <div className="flex gap-4">
+            <a href="/tamil/licenses/NOTICE.txt">{t("உரிமங்கள்", "Licences")}</a>
+            <a href="https://github.com/yesoreyeram/tamil">GitHub ↗</a>
+          </div>
         </div>
       </footer>
     </>

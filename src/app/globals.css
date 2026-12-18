@@ -836,3 +836,20 @@ aside .frame small {
     gap: 7px;
   }
 }
+.context {
+  display: grid;
+  gap: 6px;
+  margin-top: 22px;
+  padding: 18px;
+  border-inline-start: 3px solid var(--gold);
+  background: var(--tint);
+  font-size: 14px;
+}
+.context a {
+  color: var(--accent);
+  font-weight: 600;
+}
+footer .wrap {
+  gap: 14px;
+  flex-wrap: wrap;
+}

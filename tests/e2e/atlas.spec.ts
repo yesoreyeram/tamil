@@ -65,3 +65,18 @@ test("home loads artwork with no overflow or serious accessibility violations", 
       .map((v) => [v.id, v.nodes.map((n) => n.target)]),
   ).toEqual([]);
 });
+test("audio filtering and theme survive navigation", async ({ page }) => {
+  await page.goto("./#library");
+  await page.locator("select").last().selectOption("audio");
+  await expect(page.locator(".list article")).toHaveCount(2);
+  await page.locator("header .icon").click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "sepia");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "sepia");
+  await expect(page.locator(".list article")).toHaveCount(2);
+  await page.locator('nav a[href="#timeline"]').click();
+  await expect(page.locator(".context a").first()).toHaveAttribute(
+    "href",
+    "https://www.tnarch.gov.in/keeladi",
+  );
+});
