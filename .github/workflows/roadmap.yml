@@ -1,0 +1,38 @@
+name: Set up literature milestones
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/roadmap.yml']
+permissions:
+  issues: write
+concurrency: literature-milestones
+jobs:
+  roadmap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Create missing milestones and associate planned issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY"
+          existing=$(gh api --paginate "$api/milestones?state=all&per_page=100" --slurp | jq 'add')
+          issues=$(gh api --paginate "$api/issues?state=all&per_page=100" --slurp | jq 'add')
+          while IFS='|' read -r key title description; do
+            name="$key · $title"
+            number=$(jq -r --arg name "$name" '.[] | select(.title==$name) | .number' <<<"$existing")
+            if [[ -z "$number" ]]; then
+              number=$(gh api -X POST "$api/milestones" -f title="$name" -f description="$description" --jq .number)
+            fi
+            echo "$name → $number"
+            while read -r id; do
+              [[ -n "$id" ]] && gh api -X PATCH "$api/issues/$id" -F milestone="$number" --silent
+            done < <(jq -r --arg key "[$key] " '.[] | select(.pull_request==null and .milestone==null and (.title|startswith($key))) | .number' <<<"$issues")
+          done <<'PLAN'
+          M1|Tamil Literature Atlas|Launch a bilingual, mobile-first static catalogue with Project Madurai links, an evidence-aware timeline, filters and selected short texts.
+          M2|Digital reading library|Publish reviewed texts, Tamil and English parallel readings, glossary and offline study tools.
+          M3|Research platform|Connect manuscript witnesses, editions, citations, historical places and literary relationships.
+          M4|Advanced discovery|Explore language evolution and semantic discovery with portable data and reproducible evaluations.
+          PLAN
