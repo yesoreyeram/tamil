@@ -1,0 +1,22 @@
+name: Configure Pages source
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pages-setup.yml']
+permissions:
+  pages: write
+jobs:
+  enable:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Enable Actions publishing on a new Pages site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          endpoint="repos/$GITHUB_REPOSITORY/pages"
+          if gh api "$endpoint" --jq '.build_type'; then
+            exit 0
+          fi
+          gh api -X POST "$endpoint" -f build_type=workflow --jq .html_url
