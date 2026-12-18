@@ -1,0 +1,8 @@
+.next
+out
+test-results
+playwright-report
+node_modules
+next-env.d.ts
+public/data
+package-lock.json

@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/roadmap.yml']
+    paths: [".github/workflows/roadmap.yml"]
 permissions:
   issues: write
 concurrency: literature-milestones

@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/pages-setup.yml']
+    paths: [".github/workflows/pages-setup.yml"]
 permissions:
   pages: write
 jobs:
