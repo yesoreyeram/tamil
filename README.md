@@ -27,7 +27,8 @@ Next.js exports HTML and local assets to `out/`. Fragment links keep navigation,
 - [Source and coverage](public/data/v1/source.json) and [catalogue](public/data/v1/works.json). One record represents one source row. A work may span several rows, and multiple works may share an edition number.
 - Tamil titles, genre and credit strings follow the source. Some credits name editors or translators. A blank credit remains unknown. Format filters reflect listed links, not live availability.
 - Timeline ranges and genre groupings are provisional discovery aids. Only selected works have period tags. They are unsuitable as evidence of composition dates. No rights, medical, archaeological or manuscript claims may be inferred.
-- The four opening Aathichudi maxims demonstrate inline study. For the full text, open the linked Project Madurai edition. The two Tamil recordings are external LibriVox resources. English controls preserve Tamil bibliographic text.
+- The inline reader includes Aathichudi (109), Kondrai Vendhan (91), Moodhurai (30) and Nalvazhi (40). Use [the short works filter](https://sriramajeyam.com/tamil/#library?format=inline) or share [a specific passage](https://sriramajeyam.com/tamil/#read/aathichudi?v=71). Progress and reading preferences are local. Original editorial notes cover all 109 Aathichudi maxims and selected passages elsewhere. They have not undergone independent scholarly review.
+- [Project Madurai 2](https://www.projectmadurai.org/pm_etexts/utf8/pmuni0002.html) is preserved byte-for-byte with its header as plain text. The client extracts passages without rendering source markup. The source labels consecutive Nalvazhi poems 11 twice. Positions 10 and 11 retain this label in sourceNumber. Verify the digest, order, annotations and all references before replacing this witness.
 
 ## Contributing
 

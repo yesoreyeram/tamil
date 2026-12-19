@@ -6,3 +6,4 @@ node_modules
 next-env.d.ts
 public/data
 package-lock.json
+public/editions

@@ -1,0 +1,286 @@
+import type { Title } from "./edition";
+type Note = [tamil: string, english: string];
+type Notes = Partial<Record<number, Note>>;
+
+// New editorial paraphrases. Keys refer to reading positions in the pinned edition.
+const aathichudi: Notes = {
+  1: ["நல்ல செயல்களைச் செய்ய விருப்பம் கொள்.", "Be eager to do good."],
+  2: ["கோபம் தணிய இடம் கொடு.", "Give anger time to cool."],
+  3: ["உன்னால் முடிந்த உதவியை மறுக்காதே.", "Give the help you can."],
+  4: ["பிறர் கொடுப்பதைத் தடுக்காதே.", "Let others give freely."],
+  5: ["உன் செல்வத்தைப் பற்றிப் பெருமை பேசாதே.", "Do not boast about what you own."],
+  6: ["முயற்சி செய்வதில் உள்ள ஆர்வத்தை விடாதே.", "Keep your determination alive."],
+  7: ["கணக்கையும் மொழியையும் குறைவாக எண்ணாதே.", "Value both numbers and letters."],
+  8: [
+    "பிறரிடம் இரந்து வாழ்வதை இப்பாடல் இழிவாகக் கருதுகிறது.",
+    "The poet looks down on living by begging.",
+  ],
+  9: ["உண்ணும் முன் உணவைப் பிறருடன் பகிர்ந்துகொள்.", "Share your food before you eat."],
+  10: ["பிறருக்கு உதவியாக வாழ்.", "Live in a spirit of mutual help."],
+  11: ["படிப்பதை நிறுத்தாதே.", "Never stop learning."],
+  12: [
+    "பொறாமையால் பிறரைப் பற்றித் தவறாகப் பேசாதே.",
+    "Do not let envy speak for you.",
+  ],
+  13: [
+    "தானியத்தை அளந்து கொடுக்கும்போது அளவைக் குறைக்காதே.",
+    "Give the full measure of grain you owe.",
+  ],
+  14: ["கண்டதை மாற்றிச் சொல்லாதே.", "Report what you actually saw."],
+  15: [
+    "ங என்னும் எழுத்தைப் போல உன் சுற்றத்தாரை அரவணை.",
+    "Embrace your kin, as the letter ங takes in its family of forms.",
+  ],
+  16: [
+    "சனிக்கிழமை எண்ணெய் தேய்த்துக் குளிக்கும் வழக்கைச் சொல்கிறது.",
+    "This refers to the custom of a Saturday oil bath.",
+  ],
+  17: ["கேட்பவருக்கு இனிமையாகப் பேசு.", "Speak with kindness and grace."],
+  18: [
+    "தேவைக்கு மேல் இடம் பிடிக்கும் வீட்டைக் கட்டாதே.",
+    "Build a house suited to your needs.",
+  ],
+  19: [
+    "ஒருவரின் குணத்தை அறிந்து நட்புக் கொள்.",
+    "Know a person before becoming close.",
+  ],
+  20: ["பெற்றோரை அன்புடன் கவனித்துக்கொள்.", "Care for your parents."],
+  21: ["பிறர் செய்த உதவியை நினைவில் கொள்.", "Remember the kindness you received."],
+  22: ["பயிரிட ஏற்ற காலத்தில் விதை.", "Sow in the right season."],
+  23: [
+    "பிறரின் நிலத்தைப் பறித்துப் பிழைக்காதே.",
+    "Never make a living by seizing another’s land.",
+  ],
+  24: [
+    "நல்ல இயல்புக்கு மாறான செயலைத் தவிர்.",
+    "Avoid acts contrary to good conduct.",
+  ],
+  25: ["பாம்பை ஆட்டி விளையாடாதே.", "Do not play with snakes."],
+  26: [
+    "இலவம் பஞ்சு மெத்தையில் உறங்கச் சொல்கிறது.",
+    "The verse commends a bed of soft silk cotton.",
+  ],
+  27: ["ஏமாற்றும் நோக்கத்துடன் பேசாதே.", "Speak without deceit."],
+  28: [
+    "மதிப்பைக் குறைக்கும் செயல்களைச் செய்யாதே.",
+    "Avoid acts that bring dishonour.",
+  ],
+  29: ["இளவயதிலேயே கற்றுக்கொள்.", "Learn while you are young."],
+  30: ["சிவபெருமானை நினைவில் கொள்.", "Remember Shiva."],
+  31: ["அளவுக்கு மேல் தூங்காதே.", "Do not sleep to excess."],
+  32: ["கடுமையாகக் கடிந்துகொள்ளும் பழக்கத்தை விடு.", "Give up harsh rebukes."],
+  33: [
+    "உயிர்களைக் காப்பதை ஒரு உறுதியாகக் கொள்.",
+    "Make protecting life a solemn vow.",
+  ],
+  34: [
+    "பிறருக்கு உரியவனாக, உதவியாக வாழ்.",
+    "Live as someone others can turn to.",
+  ],
+  35: ["இழிவான குணங்களை விலக்கு.", "Let go of mean habits."],
+  36: ["நல்ல குணங்களை இழக்காதே.", "Hold on to your good qualities."],
+  37: ["நட்புக் கொண்டவரைக் கைவிடாதே.", "Stay faithful to your friends."],
+  38: ["பிறருக்குத் தீங்கு செய்வதை நிறுத்து.", "Stop causing harm."],
+  39: [
+    "அறிந்தவர்கள் சொல்வதைக் கேட்டுக் கற்றுக்கொள்.",
+    "Learn by listening to those who know.",
+  ],
+  40: [
+    "உனக்குத் தெரிந்த தொழில் திறனைப் பிறருக்கும் கற்றுக்கொடு.",
+    "Share the craft you have learned.",
+  ],
+  41: ["பிறர் பொருளைப் பறிக்க ஆசைப்படாதே.", "Do not covet another’s belongings."],
+  42: ["தீங்கு விளைவிக்கும் விளையாட்டை விடு.", "Give up harmful games."],
+  43: ["பழிச்சொல்லுக்கு இடமளிக்காதே.", "Avoid giving cause for reproach."],
+  44: ["நாட்டின் சட்டப்படி நட.", "Follow the law of the land."],
+  45: ["நற்பண்பு உடையவர்களுடன் பழகு.", "Keep the company of the wise."],
+  46: ["பொய்யை அழகாகப் புனைந்து சொல்லாதே.", "Do not dress up a lie."],
+  47: ["உயர்ந்த பண்புகளை நினைவில் கொள்.", "Keep noble conduct in mind."],
+  48: [
+    "மற்றவர் முகம் சுளிக்கும்படி பேசாதே.",
+    "Choose words that do not make others wince.",
+  ],
+  49: ["சூதாட்டத்தில் ஆசை கொள்ளாதே.", "Avoid the lure of gambling."],
+  50: ["செய்யும் வேலையை நேர்த்தியாகச் செய்.", "Do your work with care."],
+  51: ["செல்லும் இடத்தின் தன்மையை அறிந்து செல்.", "Know the company you are joining."],
+  52: [
+    "பிறர் இகழும்படி நடந்துகொள்ளாதே.",
+    "Do not invite contempt by your conduct.",
+  ],
+  53: ["பேசும்போது கவனமாக இரு.", "Take care with your words."],
+  54: ["சோம்பலாகப் பொழுதைக் கழிக்காதே.", "Do not idle your time away."],
+  55: ["தகுதியானவர் என மதிக்கும்படி வாழ்.", "Live in a way that earns respect."],
+  56: ["பிறருக்குக் கொடுப்பதில் மகிழ்ச்சி கொள்.", "Take pleasure in generosity."],
+  57: ["திருமாலுக்குத் தொண்டு செய்.", "Serve Vishnu with devotion."],
+  58: ["தீய செயல்களை நீக்கு.", "Turn away from wrongdoing."],
+  59: ["துன்பம் வருவதற்கு வழி செய்யாதே.", "Avoid inviting needless trouble."],
+  60: [
+    "விளைவுகளைச் சிந்தித்த பிறகு செயலில் இறங்கு.",
+    "Weigh the consequences before acting.",
+  ],
+  61: ["தெய்வத்தை இழிவாகப் பேசாதே.", "Do not ridicule the divine."],
+  62: ["உன் சமூகத்தோடு ஒற்றுமையாக வாழ்.", "Live in harmony with your community."],
+  63: [
+    "பெண்ணின் பேச்சைக் கேட்க வேண்டாம் என்கிறது. இது அக்காலப் பாலினப் பார்வை.",
+    "This line dismisses women’s counsel. It reflects a historical gender prejudice.",
+  ],
+  64: ["பழமையை மறந்துவிடாதே.", "Remember what has come down from the past."],
+  65: [
+    "தோல்வி உறுதியான முயற்சியைத் தொடராதே.",
+    "Let go of an undertaking certain to fail.",
+  ],
+  66: ["நல்லதைத் தொடர்ந்து செய்.", "Make goodness a habit."],
+  67: [
+    "மக்கள் ஏற்றுக்கொள்ளும் நற்செயல்களைச் செய்.",
+    "Do what your community recognises as good.",
+  ],
+  68: ["உன் நல்ல நிலைப்பாட்டிலிருந்து விலகாதே.", "Stand firm in your principles."],
+  69: ["நீரில் ஆபத்தான விளையாட்டுகளைத் தவிர்.", "Avoid risky play in water."],
+  70: [
+    "தீங்கு தரும் சிற்றுண்டிகளைத் தவிர்க்கச் சொல்கிறது.",
+    "One reading cautions against unwholesome snacks.",
+  ],
+  71: ["பலவகை நூல்களைப் படி.", "Read widely."],
+  72: ["நெல் பயிரிட்டு விளைச்சல் பெறு.", "Cultivate rice and bring in a harvest."],
+  73: ["நேர்மையாக நட.", "Act with integrity."],
+  74: [
+    "துன்பம் தரும் செயலை நெருங்காதே.",
+    "Keep away from acts that bring distress.",
+  ],
+  75: ["பயனற்ற சொற்களைப் பேசாதே.", "Avoid empty talk."],
+  76: ["நோய் வராமல் கவனமாக இரு.", "Take care of your health."],
+  77: ["பிறரைப் பழிக்கும் சொற்களைச் சொல்லாதே.", "Do not speak ill of others."],
+  78: ["பாம்புடன் நெருங்கிப் பழகாதே.", "Do not make a companion of a snake."],
+  79: ["தவறான தகவலைச் சொல்லாதே.", "Take care to speak accurately."],
+  80: ["மதிப்பைப் பெறும் வகையில் நடந்துகொள்.", "Conduct yourself with dignity."],
+  81: [
+    "உன்னைப் பாராட்டியவர்களை மதித்து வாழ்.",
+    "Honour those who have recognised your worth.",
+  ],
+  82: ["நிலத்தைப் பண்படுத்தி உழைத்து உண்.", "Earn your living by tending the soil."],
+  83: ["அறிவில் சிறந்தவர்களின் துணையை நாடு.", "Seek the guidance of wise people."],
+  84: ["அறியாமையை நீக்கு.", "Dispel ignorance."],
+  85: ["அறிவில்லாமல் நடப்பவரோடு சேராதே.", "Avoid reckless company."],
+  86: ["உன் பொருளை மதித்துப் பாதுகாத்துக்கொள்.", "Look after your resources."],
+  87: ["சண்டையிடுவதைத் தொழிலாக்காதே.", "Do not make a trade of fighting."],
+  88: ["மன உறுதியை இழக்காதே.", "Keep a steady mind."],
+  89: ["பகைவருக்கு வாய்ப்புக் கொடுக்காதே.", "Leave no opening for an adversary."],
+  90: ["உண்மையை மிகைப்படுத்திப் பேசாதே.", "Do not exaggerate."],
+  91: ["அளவுக்கு அதிகமாக உண்ண விரும்பாதே.", "Avoid eating to excess."],
+  92: ["போர் முனையில் நிற்பதைத் தவிர்.", "Keep away from the battlefront."],
+  93: ["கட்டுப்பாடின்றிச் சீறுவோருடன் சேராதே.", "Avoid violent company."],
+  94: [
+    "அன்பும் நற்பண்பும் கொண்ட துணையுடன் வாழச் சொல்கிறது.",
+    "The poet commends a gentle and virtuous spouse.",
+  ],
+  95: [
+    "நற்பண்பு உடையவர்களின் அறிவுரையைக் கேள்.",
+    "Listen to people of good character.",
+  ],
+  96: [
+    "மை பூசிய கண்களை உடைய பெண்களின் வீட்டை விலக்கச் சொல்லும் பழைய பாலினக் கருத்து இது.",
+    "The line warns against visiting women with kohl-lined eyes, reflecting a period stereotype.",
+  ],
+  97: ["தெளிவாகவும் முழுமையாகவும் பேசு.", "Express yourself clearly and fully."],
+  98: ["அளவில்லாத ஆசையை விலக்கு.", "Reject consuming desire."],
+  99: ["உன் வலிமையைப் பற்றிப் பெருமை பேசாதே.", "Do not brag about your strength."],
+  100: ["நீயாக வாதத்தைத் தொடங்காதே.", "Do not be the first to start a quarrel."],
+  101: [
+    "கலைகளையும் திறன்களையும் விரும்பிக் கற்றுக்கொள்.",
+    "Delight in learning skills and arts.",
+  ],
+  102: [
+    "ஆன்ம விடுதலைக்குரிய நெறியில் நிலைத்திரு.",
+    "Follow a path towards spiritual liberation.",
+  ],
+  103: ["உயர்ந்த பண்புகளுடன் வாழ்.", "Be a person of integrity."],
+  104: ["ஊராருடன் ஒற்றுமையாக வாழ்.", "Live in fellowship with your neighbours."],
+  105: ["மனதைப் புண்படுத்தும்படி கடுமையாகப் பேசாதே.", "Avoid cutting remarks."],
+  106: [
+    "சுயநலத்திற்காகத் தவறான செயலைச் செய்யாதே.",
+    "Do not do wrong for personal gain.",
+  ],
+  107: ["விடியற்காலையில் எழுந்திரு.", "Rise at dawn."],
+  108: ["பகைவரை நம்புவதில் எச்சரிக்கையாக இரு.", "Be wary of trusting adversaries."],
+  109: ["ஒரு பக்கத்துக்குச் சார்பாகப் பேசாதே.", "Speak without taking sides."],
+};
+export const notes: Record<Title["slug"], Notes> = {
+  aathichudi,
+  "kondrai-vendhan": {
+    1: [
+      "தாய் தந்தையரே நாம் முதலில் அறியும் தெய்வங்கள்.",
+      "Our parents are the first divinities we know.",
+    ],
+    2: [
+      "கோயிலில் வழிபடுவது மிகவும் நல்லது என்கிறது.",
+      "The poet praises worship at a temple.",
+    ],
+    7: [
+      "எண்களும் எழுத்துகளும் இரு கண்களைப் போல மதிப்புடையவை.",
+      "Numbers and letters are as precious as our two eyes.",
+    ],
+    18: [
+      "குறைகளை மட்டுமே பார்த்தால் உறவுகள் நிலைக்காது.",
+      "If you look only for faults, no kinship will last.",
+    ],
+    39: [
+      "கடல் கடந்தும் பொருள் ஈட்ட முயல்.",
+      "Even if you must cross the sea, seek a livelihood.",
+    ],
+  },
+  moodhurai: {
+    1: [
+      "தென்னை வேர் வழியாகப் பெற்ற நீரைத் தலை வழியே தருகிறது. உதவி எப்போது திரும்பும் எனக் கணக்கிடாதே.",
+      "A palm returns at its crown the water it drank at its roots. Give without calculating when kindness will return.",
+    ],
+    2: [
+      "நல்லவர் பெற்ற உதவி கல்லில் எழுதியது போல் நிலைக்கும். ஈரமற்ற மனதில் அது நீர்மேல் எழுதியதைப் போல் மறையும்.",
+      "Kindness shown to a grateful heart lasts like writing in stone. In a cold heart it vanishes like writing on water.",
+    ],
+    30: [
+      "தன்னை வெட்டுபவருக்கும் மரம் நிழல் தருகிறது. அதுபோல் அறிவுடையவர் தமக்குத் தீங்கு செய்தவரையும் காப்பர்.",
+      "A tree shades even the person cutting it down. The wise likewise protect those who harm them.",
+    ],
+  },
+  nalvazhi: {
+    1: [
+      "தீமையை விட்டு நன்மை செய்ய வேண்டும் என்பதே பல சமயங்களின் பொதுக்கருத்து என்கிறது.",
+      "The poet finds a common teaching across faiths in avoiding harm and doing good.",
+    ],
+    2: [
+      "மனிதரின் உயர்வைக் கொடுக்கும் பண்பால் அளக்கிறது இப்பாடல்.",
+      "The verse measures a person’s worth by generosity.",
+    ],
+    10: [
+      "அழுதாலும் இறந்தவர் திரும்புவதில்லை. நம் வாழ்நாளில் பகிர்ந்து உண்டு வாழ்வோம்.",
+      "Grief cannot bring the dead back. While we live, let us share what we have.",
+    ],
+    11: [
+      "ஒருநாள் பட்டினியையும் இருநாள் உணவையும் ஏற்காத வயிற்றுடன் வாழ்வது கடினம் என்று புலவர் நகைச்சுவையாகப் பேசுகிறார்.",
+      "The poet teases a stomach that will neither fast for a day nor take two days’ food at once.",
+    ],
+  },
+};
+export const glossary = [
+  ["அறம்", "நன்மை", "virtue"],
+  ["சினம்", "கோபம்", "anger"],
+  ["கரவேல்", "மறைக்காதே", "do not withhold"],
+  ["ஈவது", "கொடுப்பது", "giving"],
+  ["ஐயம்", "இங்கு தர்மம்", "alms, in this context"],
+  ["ஔவியம்", "பொறாமை", "envy"],
+  ["அஃகம்", "தானியம்", "grain"],
+  ["அரவம்", "பாம்பு", "snake"],
+  ["அரனை", "சிவபெருமானை", "Shiva"],
+  ["கௌவை", "பழிச்சொல்", "reproach"],
+  ["வைகறை", "விடியற்காலை", "dawn"],
+  ["ஒன்னார்", "பகைவர்", "adversaries"],
+  ["பிதா", "தந்தை", "father"],
+  ["திரவியம்", "செல்வம்", "wealth"],
+  ["உபகாரம்", "உதவி", "kindness"],
+  ["தெங்கு", "தென்னை", "coconut palm"],
+  ["மாண்டார்", "இறந்தவர்", "the deceased"],
+  ["இடும்பை", "துன்பம்", "distress"],
+  ["புவி", "உலகம்", "world"],
+  ["ஈதல்", "கொடுத்தல்", "giving"],
+  ["உறுதி", "மனவலிமை", "resolve"],
+] as const;

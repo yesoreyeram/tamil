@@ -4,6 +4,7 @@ import { resolve, extname, sep } from "node:path";
 const root = resolve("out");
 const mime = {
   ".html": "text/html; charset=utf-8",
+  ".txt": "text/plain; charset=utf-8",
   ".js": "text/javascript",
   ".css": "text/css",
   ".woff2": "font/woff2",

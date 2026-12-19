@@ -33,7 +33,10 @@ import {
 } from "../lib/library";
 import { source, type Entry } from "../lib/schema";
 import { Cover } from "./Cover";
-import Reader from "./Reader";
+import { restore, store } from "../lib/preferences";
+import { findTitle, readerLink, titles } from "../lib/edition";
+import dynamic from "next/dynamic";
+const Reader = dynamic(() => import("./Reader"));
 
 const subscribe = (fn: () => void) => {
   window.addEventListener("hashchange", fn);
@@ -41,20 +44,6 @@ const subscribe = (fn: () => void) => {
 };
 const hash = () => location.hash.slice(1);
 const initial = () => "";
-function store(key: string, value: string) {
-  try {
-    localStorage.setItem("ilakkiyam." + key, value);
-  } catch {
-    /* Storage is optional. */
-  }
-}
-function restore(key: string) {
-  try {
-    return localStorage.getItem("ilakkiyam." + key) ?? "";
-  } catch {
-    return "";
-  }
-}
 function link(page: string, params: Record<string, string> = {}) {
   const query = new URLSearchParams(
     Object.entries(params).filter(([, v]) => v),
@@ -78,6 +67,8 @@ export default function Atlas() {
     kind = params.get("genre") || "",
     format = params.get("format") || "";
   const active = byId.get(page);
+  const inlineTitle = findTitle(page);
+  const reading = titles.find((book) => page === "read/" + book.slug);
   const browse = page === "library" || page === "saved" || page === "timeline";
   const home = !page || page === "home";
   const matches = search(q);
@@ -87,11 +78,13 @@ export default function Atlas() {
       (!kind || category(b) === +kind) &&
       (!era || inPeriod(b, +era)) &&
       (!format ||
-        (format === "audio"
-          ? recordings[b.id]
-          : format === "pdf"
-            ? b.pdf.length
-            : b.read.length)),
+        (format === "inline"
+          ? findTitle(b.id)
+          : format === "audio"
+            ? recordings[b.id]
+            : format === "pdf"
+              ? b.pdf.length
+              : b.read.length)),
   );
   useEffect(() => {
     const init = () => {
@@ -115,11 +108,12 @@ export default function Atlas() {
       setCopied(false);
       setLimit(24);
       document.title =
-        (active?.title || "இலக்கியம்") + " · Tamil Literature Atlas";
-      window.scrollTo(0, 0);
+        (active?.title || reading?.ta || "இலக்கியம்") +
+        " · Tamil Literature Atlas";
+      if (!reading) window.scrollTo(0, 0);
     }
     sync();
-  }, [route, active, q]);
+  }, [route, active, q, reading]);
   function toggle(id: string) {
     const next = saved.includes(id)
       ? saved.filter((x) => x !== id)
@@ -216,7 +210,13 @@ export default function Atlas() {
                 {b.author || t("ஆசிரியர் குறிப்பிடப்படவில்லை", "Author unlisted")}
               </p>
               <div className="tags">
-                {!!b.read.length && (
+                {findTitle(b.id) && (
+                  <span className="local">
+                    <BookOpenText />
+                    {t("முழு நூல்", "Full text")}
+                  </span>
+                )}
+                {!findTitle(b.id) && !!b.read.length && (
                   <span>
                     <BookOpen />
                     {t("வாசிக்க", "Read")}
@@ -359,6 +359,28 @@ export default function Atlas() {
                 })}
               </div>
             </section>
+            <section className="wrap shortworks">
+              <div className="sectionhead">
+                <h2>{t("ஔவையார் நூல்கள்", "Read Avvaiyar")}</h2>
+                <a href="#library?format=inline">
+                  {t("முழு நூல்கள்", "Full texts")} <ArrowRight size={18} />
+                </a>
+              </div>
+              <div className="shortgrid">
+                {titles.map((title) => (
+                  <a key={title.id} href={readerLink(title)}>
+                    <BookOpenText size={22} />
+                    <div>
+                      <h3>{t(title.ta, title.en)}</h3>
+                      <small>
+                        {title.count} {t("பாடல்கள்", "verses")}
+                      </small>
+                    </div>
+                    <ChevronRight size={17} />
+                  </a>
+                ))}
+              </div>
+            </section>
             <section className="wrap collections">
               <div className="sectionhead">
                 <h2>{t("வகை வாரியாக", "Explore by genre")}</h2>
@@ -465,6 +487,7 @@ export default function Atlas() {
                 onChange={(e) => change("format", e.target.value)}
               >
                 <option value="">{t("எல்லா வடிவங்களும்", "All formats")}</option>
+                <option value="inline">{t("இங்கே வாசிக்க", "Read here")}</option>
                 <option value="read">{t("இணைய வாசிப்பு", "Read online")}</option>
                 <option value="pdf">PDF</option>
                 <option value="audio">{t("ஒலிநூல்", "Audiobooks")}</option>
@@ -555,6 +578,12 @@ export default function Atlas() {
                 </p>
                 <p>{active.genre}</p>
                 <div className="actions">
+                  {inlineTitle && (
+                    <a href={readerLink(inlineTitle)} className="primary">
+                      <BookOpenText />
+                      {t("இங்கே வாசிக்க", "Read here")} · {inlineTitle.count}
+                    </a>
+                  )}
                   {(["read", "pdf"] as const).map(
                     (k) =>
                       active[k].length > 0 && (
@@ -562,7 +591,11 @@ export default function Atlas() {
                           {active[k].map((file, i) => (
                             <a
                               key={file}
-                              className={k === "read" ? "primary" : "secondary"}
+                              className={
+                                k === "read" && !inlineTitle
+                                  ? "primary"
+                                  : "secondary"
+                              }
                               target="_blank"
                               rel="noopener noreferrer"
                               href={
@@ -574,7 +607,9 @@ export default function Atlas() {
                             >
                               {k === "read" ? <BookOpen /> : <Download />}
                               {k === "read"
-                                ? t("வாசிக்க", "Read online")
+                                ? inlineTitle
+                                  ? "Project Madurai"
+                                  : t("வாசிக்க", "Read online")
                                 : t("PDF பதிவிறக்கம்", "Download PDF")}
                               {active[k].length > 1 ? " · " + (i + 1) : ""}
                               <ArrowUpRight />
@@ -617,10 +652,17 @@ export default function Atlas() {
                 </p>
               </div>
             </div>
-            {active.id === featured[1] && <Reader en={en} />}
           </section>
         )}
-        {!active && !home && !browse && (
+        {reading && (
+          <Reader
+            key={reading.slug}
+            title={reading}
+            en={en}
+            requested={params.get("v")}
+          />
+        )}
+        {!reading && !active && !home && !browse && (
           <section className="wrap browser">
             <h1>{t("பக்கம் கிடைக்கவில்லை", "Page unavailable")}</h1>
             <a href="#library">{t("நூலகம்", "Library")}</a>

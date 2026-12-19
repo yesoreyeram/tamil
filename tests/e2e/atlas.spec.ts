@@ -41,8 +41,9 @@ test("timeline and reader", async ({ page }) => {
   ).toBeVisible();
   await page.locator('nav a[href="#home"]').click();
   await page.locator(".covers a").nth(1).click();
+  await page.locator('.actions a[href^="#read/"]').click();
   await page.getByText("A+").click();
-  await expect(page.locator(".reader h3").first()).toHaveCSS(
+  await expect(page.locator(".study h3").first()).toHaveCSS(
     "font-size",
     "26px",
   );
@@ -79,4 +80,67 @@ test("audio filtering and theme survive navigation", async ({ page }) => {
     "href",
     "https://www.tnarch.gov.in/keeladi",
   );
+});
+test("read a complete work, resume by title and jump to a verse", async ({
+  page,
+}) => {
+  await page.goto("./#library?format=inline");
+  await expect(page.locator(".list article")).toHaveCount(4);
+  await page.locator('nav a[href="#home"]').click();
+  await page.locator(".shortgrid a").first().click();
+  await expect(page.locator(".explanation")).toContainText(
+    "Be eager to do good.",
+  );
+  await page.locator(".gloss summary").click();
+  await expect(page.locator(".gloss p").first()).toContainText("virtue");
+  await page.locator(".turn button").last().click();
+  await expect(page).toHaveURL(/#read\/aathichudi\?v=2$/);
+  await page.locator(".study-controls select").selectOption("109");
+  await expect(page.locator(".explanation")).toContainText(
+    "Speak without taking sides.",
+  );
+  await page.locator(".study-options input").first().uncheck();
+  await page.locator('nav a[href="#home"]').click();
+  await page.locator(".shortgrid a").first().click();
+  await expect(page.locator(".study-controls select")).toHaveValue("109");
+  await expect(page.locator(".passage .roman")).toHaveCount(0);
+  await page.locator(".find-verse input").fill("generosity");
+  await page.locator(".verse-results button").first().click();
+  await expect(page.locator(".study-controls select")).toHaveValue("56");
+});
+test("reading order, missing notes and small-screen layout", async ({
+  page,
+}) => {
+  await page.goto("./#read/nalvazhi?v=10");
+  await expect(page.locator(".source-note")).toContainText("11");
+  await page.locator(".turn button").last().click();
+  await expect(page.locator(".reading-location")).toContainText("11 / 40");
+  await page.locator(".study-controls select").selectOption("40");
+  await expect(page.locator(".unavailable")).toBeVisible();
+  await expect(page.locator(".explanation")).toHaveCount(0);
+  await page.locator(".study-top select").selectOption("moodhurai");
+  await expect(page.locator(".reading-location")).toContainText("1 / 30");
+  for (let i = 0; i < 6; i++) await page.getByText("A+").click();
+  await page.evaluate(() => document.fonts.ready);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  const audit = await new AxeBuilder({ page }).analyze();
+  expect(
+    audit.violations
+      .filter((v) => ["serious", "critical"].includes(v.impact ?? ""))
+      .map((v) => [v.id, v.nodes.map((n) => n.target)]),
+  ).toEqual([]);
+});
+test("an unreachable edition keeps the external source accessible", async ({
+  page,
+}) => {
+  await page.route("**/editions/*", (route) => route.abort());
+  await page.goto("./#read/kondrai-vendhan");
+  await page.locator(".browser .back").click();
+  await expect(
+    page.locator('.actions a[href*="pmuni0002.html"]'),
+  ).toBeVisible();
 });
