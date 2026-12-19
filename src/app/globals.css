@@ -1171,3 +1171,9 @@ footer .wrap {
   gap: 4px;
   min-height: 40px;
 }
+footer a,
+.source a,
+.directory > a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

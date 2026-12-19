@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import {
   ArrowLeft,
+  ArrowUpRight,
   ArrowRight,
   BookOpenText,
   Check,
@@ -351,7 +352,7 @@ function Book({ book, title, en, requested }: Options & { book: Reading }) {
         </p>
         <a href={editionPath} target="_blank" rel="noopener noreferrer">
           {t("மூலக் கோப்பும் முழு முகப்பும்", "Complete source and original header")}{" "}
-          ↗
+          <ArrowUpRight aria-hidden="true" className="inline-block" size={15} />
         </a>
       </details>
     </section>

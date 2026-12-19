@@ -47,7 +47,9 @@ export default function Directory({ en }: { en: boolean }) {
         )}
       </p>
       <a href={directory.source}>
-        {t("தமிழ் மின் நூலகம்", "Tamil Digital Library")} ↗ · {directory.accessed}
+        {t("தமிழ் மின் நூலகம்", "Tamil Digital Library")}{" "}
+        <ArrowUpRight aria-hidden="true" className="inline-block" size={15} /> ·{" "}
+        {directory.accessed}
       </a>
       <div className="filters">
         <div className="find-verse">
@@ -88,7 +90,14 @@ export default function Directory({ en }: { en: boolean }) {
         {rows.map((a) => (
           <article key={a.id}>
             <a href={root + "year-authors/" + a.year} className="index">
-              {a.year} ↗
+              <span>
+                {a.year}{" "}
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="inline-block"
+                  size={15}
+                />
+              </span>
             </a>
             <h3 lang="ta">{a.name}</h3>
             <div>

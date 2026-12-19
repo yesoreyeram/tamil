@@ -408,6 +408,12 @@ export default function Atlas() {
         {browse && (
           <section className="wrap browser">
             <h1>{heading}</h1>
+            {page === "library" && (
+              <a href="#nationalized" className="back">
+                {t("நாட்டுடைமை", "Nationalized authors")}{" "}
+                <ArrowRight size={15} />
+              </a>
+            )}
             {page === "timeline" && (
               <>
                 <p>
@@ -426,7 +432,11 @@ export default function Atlas() {
                       "கி.மு. 6ஆம் நூற்றாண்டு · கீழடி அகழாய்வு",
                       "6th century BCE · Keeladi excavations",
                     )}{" "}
-                    ↗
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="inline-block"
+                      size={15}
+                    />
                   </a>
                   <span>
                     {t(
@@ -655,7 +665,14 @@ export default function Atlas() {
                 )}
                 <p className="source">
                   {t("மூலப் பட்டியல்", "Catalogue source")} ·{" "}
-                  <a href={source}>Project Madurai ↗</a>
+                  <a href={source}>
+                    Project Madurai{" "}
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="inline-block"
+                      size={15}
+                    />
+                  </a>
                 </p>
               </div>
             </div>
@@ -681,11 +698,25 @@ export default function Atlas() {
         <div className="wrap">
           <span>
             {books.length.toLocaleString("en-GB")} {t("பதிவுகள்", "entries")} ·{" "}
-            <a href={source}>Project Madurai ↗</a>
+            <a href={source}>
+              Project Madurai{" "}
+              <ArrowUpRight
+                aria-hidden="true"
+                className="inline-block"
+                size={15}
+              />
+            </a>
           </span>
           <div className="flex gap-4">
             <a href="/tamil/licenses/NOTICE.txt">{t("உரிமங்கள்", "Licences")}</a>
-            <a href="https://github.com/yesoreyeram/tamil">GitHub ↗</a>
+            <a href="https://github.com/yesoreyeram/tamil">
+              GitHub{" "}
+              <ArrowUpRight
+                aria-hidden="true"
+                className="inline-block"
+                size={15}
+              />
+            </a>
           </div>
         </div>
       </footer>
