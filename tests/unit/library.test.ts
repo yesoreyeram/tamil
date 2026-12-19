@@ -46,3 +46,16 @@ it("rejects foreign URLs, repeated identities and invalid source columns", () =>
   expect(() => extract(table("<tr><td></td></tr>"))).toThrow();
   expect(() => extract("<html/>")).toThrow();
 });
+
+import directory from "../../public/data/v1/nationalised.json";
+it("retains distinct official profiles and catalogue years", () => {
+  const authors = directory.authors;
+  expect(new Set(authors.map((a) => a.id)).size).toBe(authors.length);
+  expect(authors.length).toBeGreaterThanOrEqual(196);
+  expect(new Set(authors.map((a) => a.year)).size).toBeGreaterThanOrEqual(26);
+  expect(
+    authors.every(
+      (a) => a.name.trim() && Number.isInteger(a.id) && a.year >= 1948,
+    ),
+  ).toBe(true);
+});

@@ -1119,3 +1119,55 @@ footer .wrap {
     padding: 10px 14px;
   }
 }
+.directory-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 34px;
+  padding: 20px;
+  background: var(--tint);
+  color: var(--accent);
+  border-radius: 12px;
+  font-weight: 650;
+  gap: 12px;
+}
+.directory-entry svg {
+  flex-shrink: 0;
+}
+.directory > p {
+  max-width: 750px;
+  margin: 14px 0;
+}
+.directory a {
+  color: var(--accent);
+}
+.directory .filters {
+  display: flex;
+  margin-top: 22px;
+}
+.directory .find-verse {
+  width: min(100%, 460px);
+}
+.directory .list article {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.directory .list article > a {
+  padding: 0;
+  height: auto;
+}
+.directory article div {
+  margin-top: auto;
+  display: flex;
+  gap: 14px;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.directory article div a {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+}

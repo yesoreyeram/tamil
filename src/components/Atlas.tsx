@@ -36,6 +36,7 @@ import { Cover } from "./Cover";
 import { restore, store } from "../lib/preferences";
 import { findTitle, readerLink, titles } from "../lib/edition";
 import dynamic from "next/dynamic";
+const Directory = dynamic(() => import("./Directory"));
 const Reader = dynamic(() => import("./Reader"));
 
 const subscribe = (fn: () => void) => {
@@ -359,6 +360,12 @@ export default function Atlas() {
                 })}
               </div>
             </section>
+            <a className="wrap directory-entry" href="#nationalized">
+              <span>
+                {t("நாட்டுடைமையாக்கப்பட்ட நூலாசிரியர்கள்", "Nationalized authors")}
+              </span>{" "}
+              <ArrowRight size={18} />
+            </a>
             <section className="wrap shortworks">
               <div className="sectionhead">
                 <h2>{t("ஔவையார் நூல்கள்", "Read Avvaiyar")}</h2>
@@ -662,7 +669,8 @@ export default function Atlas() {
             requested={params.get("v")}
           />
         )}
-        {!reading && !active && !home && !browse && (
+        {page === "nationalized" && <Directory en={en} />}
+        {page !== "nationalized" && !reading && !active && !home && !browse && (
           <section className="wrap browser">
             <h1>{t("பக்கம் கிடைக்கவில்லை", "Page unavailable")}</h1>
             <a href="#library">{t("நூலகம்", "Library")}</a>

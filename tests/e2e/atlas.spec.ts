@@ -144,3 +144,22 @@ test("an unreachable edition keeps the external source accessible", async ({
     page.locator('.actions a[href*="pmuni0002.html"]'),
   ).toBeVisible();
 });
+test("nationalization records point to official profiles and matching catalogue entries", async ({
+  page,
+}) => {
+  await page.goto("./");
+  await page.locator(".directory-entry").click();
+  await page.locator(".directory input").fill("kalki");
+  await expect(page.locator(".directory article")).toHaveCount(1);
+  await expect(page.locator(".directory article h3")).toHaveText("கல்கி");
+  await expect(page.locator(".directory article a").nth(1)).toHaveAttribute(
+    "href",
+    "https://tamildigitallibrary.in/nationalisedbooks/author-detail/208",
+  );
+  await page.locator(".directory select").selectOption("1948");
+  await expect(page.locator(".directory article")).toHaveCount(0);
+  await page.locator(".directory input").clear();
+  await expect(page.locator(".directory article h3")).toContainText("பாரதியார்");
+  await page.locator(".directory article a").last().click();
+  await expect(page.locator(".list h3").first()).toBeVisible();
+});

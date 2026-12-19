@@ -41,3 +41,9 @@ Open a pull request with a citation and a description of changes. Include deskto
 The verification workflow tests the production export on desktop and mobile before publishing main. Security runs CodeQL for TypeScript and Actions, plus dependency review on pull requests. Dependabot checks weekly. The Pages artifact is limited to 100 MiB. To roll back, revert the relevant commit through a reviewed pull request and let the pipeline republish.
 
 Code is licensed under [Apache-2.0](LICENSE). See [NOTICE](NOTICE) for sources and artwork.
+
+## Nationalized author index
+
+[Browse authors](https://sriramajeyam.com/tamil/#nationalized) by the year shown in the [Tamil Digital Library index](https://tamildigitallibrary.in/nationalisedbooks/years-list). The year and profile identify a directory listing. They do not establish an order date, rights in a specific edition or the accuracy of a name match. Project Madurai remains the primary work catalogue. Search suggestions use credit strings and can include namesakes.
+
+Run `node --import tsx scripts/nationalised.ts` to regenerate the separate snapshot. It verifies the number of profiles against the count on each year card and rejects duplicate profile IDs. Inspect changes manually before publication.
